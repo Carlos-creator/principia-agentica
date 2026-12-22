@@ -1,4 +1,4 @@
-# Buenos principios para proyectos
+# Principia Agentica
 
 Skill y guías para crear proyectos de software e IA simples, seguros y verificables, sobre todo si contienen agentes o combinan lógica determinista con LLM.
 
@@ -8,7 +8,7 @@ Skill y guías para crear proyectos de software e IA simples, seguros y verifica
 
 | Archivo | Para qué |
 |---|---|
-| [`SKILL.md`](skills/buenos-principios-proyectos/SKILL.md) | La skill completa |
+| [`SKILL.md`](skills/principia-agentica/SKILL.md) | La skill completa |
 | [`docs/metricas.md`](docs/metricas.md) | Elegir métricas de clasificación, pronóstico y agentes |
 | [`docs/seguridad-agentes.md`](docs/seguridad-agentes.md) | Permisos, prompt injection y tríada letal |
 | [`plantillas/AGENTS.md`](plantillas/AGENTS.md) | Reglas breves para copiar en la raíz de otro repo |
@@ -19,7 +19,7 @@ Skill y guías para crear proyectos de software e IA simples, seguros y verifica
 
 ```bash
 mkdir -p ~/.claude/skills
-cp -r skills/buenos-principios-proyectos ~/.claude/skills/
+cp -r skills/principia-agentica ~/.claude/skills/
 ```
 
 **Solo en un proyecto:** copia la misma carpeta en `.claude/skills/` de ese proyecto.
@@ -30,7 +30,7 @@ cp -r skills/buenos-principios-proyectos ~/.claude/skills/
 
 La skill puede activarse sola al crear o revisar un proyecto. En trabajos importantes, pídela por su nombre:
 
-> Revisa este proyecto con buenos-principios-proyectos y ordena los hallazgos por gravedad.
+> Revisa este proyecto con principia-agentica y ordena los hallazgos por gravedad.
 
 ## Límites
 
