@@ -1,9 +1,9 @@
 ---
-name: "buenos-principios-proyectos"
+name: "principia-agentica"
 description: "Usar al crear, diseñar, ampliar o revisar un proyecto de software o IA, sobre todo con agentes, LLM, automatizaciones (n8n), modelos de ML o mezcla de lógica determinista y LLM."
 ---
 
-# Buenos principios para proyectos
+# Principia Agentica
 
 Objetivo: que el proyecto resuelva un problema real y sea simple, seguro y verificable. Aplica esto en el diseño y el código, no como un discurso. Las reglas del repositorio (AGENTS.md, CLAUDE.md, documentación) definen estilo y convenciones; si contradicen un control de seguridad, avisa al usuario antes de seguirlas.
 
