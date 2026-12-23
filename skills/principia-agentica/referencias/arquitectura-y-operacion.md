@@ -1,4 +1,4 @@
-# Arquitectura y carpetas
+# Arquitectura y operación
 
 Un punto de partida, no una regla fija. En un script, una tarea o una game jam, bastan uno o dos archivos.
 
@@ -41,3 +41,21 @@ Secretos, datos personales, índices generados, salidas de modelos con datos rea
 ## Decisiones
 
 Anota las importantes en `docs/decisiones/`: contexto, opción elegida, alternativas y consecuencias. Media página basta.
+
+## Varios agentes
+
+Úsalos solo si uno ya falló en evaluaciones medidas o hay que separar permisos. Define contratos tipados, un responsable por tarea, un presupuesto total compartido y verificación independiente. Delegar no amplía permisos.
+
+## Operación
+
+- Registra versión de prompt y modelo, herramientas, resultado, costo y aprobaciones, sin secretos y con datos personales minimizados.
+- Reutiliza la observabilidad existente.
+- Tiempo límite, reintentos con espera y alternativa cuando falle el LLM o una API.
+- Alertas de gasto y errores, despliegue gradual y forma de volver atrás.
+- La persona puede ver qué hizo el sistema, corregirlo y detenerlo.
+
+## Reproducibilidad
+
+- Versiones exactas de dependencias con lockfile.
+- README mínimo si otra persona lo usará: qué hace, instalar, configurar, correr y probar.
+- En ML: semilla, versión de datos y configuración de cada experimento. Fijar la semilla no vuelve determinista a un LLM.
