@@ -8,11 +8,11 @@ Skill y guías para crear proyectos de software e IA simples, seguros y verifica
 
 | Archivo | Para qué |
 |---|---|
-| [`SKILL.md`](skills/principia-agentica/SKILL.md) | La skill completa |
-| [`docs/arquitectura.md`](docs/arquitectura.md) | Carpetas, capas y dependencias |
-| [`docs/rag-y-memoria.md`](docs/rag-y-memoria.md) | Cuándo usar RAG, cómo evaluarlo y tipos de memoria |
-| [`docs/metricas.md`](docs/metricas.md) | Elegir métricas de clasificación, pronóstico y agentes |
-| [`docs/seguridad-agentes.md`](docs/seguridad-agentes.md) | Permisos, prompt injection y tríada letal |
+| [`SKILL.md`](skills/principia-agentica/SKILL.md) | La skill: puertas de control y reglas centrales |
+| [`referencias/arquitectura-y-operacion.md`](skills/principia-agentica/referencias/arquitectura-y-operacion.md) | Carpetas, dependencias, varios agentes y operación |
+| [`referencias/rag-y-memoria.md`](skills/principia-agentica/referencias/rag-y-memoria.md) | Cuándo usar RAG, cómo evaluarlo y tipos de memoria |
+| [`referencias/metricas.md`](skills/principia-agentica/referencias/metricas.md) | Elegir métricas de clasificación, pronóstico y agentes |
+| [`referencias/seguridad.md`](skills/principia-agentica/referencias/seguridad.md) | Permisos, prompt injection, tríada letal, web y datos personales |
 | [`plantillas/AGENTS.md`](plantillas/AGENTS.md) | Reglas breves para copiar en la raíz de otro repo |
 | [`herramientas/evaluar.py`](herramientas/evaluar.py) | Evaluar un clasificador binario desde un CSV |
 
