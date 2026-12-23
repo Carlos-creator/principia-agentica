@@ -14,13 +14,21 @@ import json
 import math
 import random
 
+MINIMO_POR_CLASE = 10
+
 
 def leer_csv(ruta):
     with open(ruta, newline="", encoding="utf-8-sig") as archivo:
         filas = list(csv.DictReader(archivo))
     if not filas or not {"y", "p"} <= set(filas[0]):
         raise ValueError(f"{ruta}: se esperan filas con las columnas y, p")
-    y, p = [float(f["y"]) for f in filas], [float(f["p"]) for f in filas]
+    y, p = [], []
+    for numero, fila in enumerate(filas, 1):
+        try:
+            y.append(float(fila["y"]))
+            p.append(float(fila["p"]))
+        except (TypeError, ValueError):
+            raise ValueError(f"{ruta}: el caso {numero} tiene un valor vacío o no numérico")
     validar(y, p)
     return [int(v) for v in y], p
 
@@ -115,7 +123,9 @@ def decision(y, p, umbral, costo_fp, costo_fn):
 
 
 def intervalo(metrica, y, p, repeticiones=500, semilla=0):
-    """Intervalo de 95% por bootstrap; omite muestras con una sola clase."""
+    """Intervalo de 95% por bootstrap; None si hay muy pocos casos de una clase."""
+    if min(sum(y), len(y) - sum(y)) < MINIMO_POR_CLASE:
+        return None
     azar, valores = random.Random(semilla), []
     for _ in range(repeticiones):
         idx = azar.choices(range(len(y)), k=len(y))
@@ -131,8 +141,8 @@ def intervalo(metrica, y, p, repeticiones=500, semilla=0):
 
 def evaluar(y, p, validacion=None, costo_fp=1.0, costo_fn=1.0, repeticiones=500):
     validar(y, p)
-    if costo_fp <= 0 or costo_fn <= 0:
-        raise ValueError("los costos deben ser mayores que 0")
+    if not all(math.isfinite(c) and c > 0 for c in (costo_fp, costo_fn)):
+        raise ValueError("los costos deben ser números mayores que 0")
     if validacion:
         validar(*validacion)
         umbral = elegir_umbral(*validacion, costo_fp, costo_fn)
@@ -141,7 +151,12 @@ def evaluar(y, p, validacion=None, costo_fp=1.0, costo_fn=1.0, repeticiones=500)
         umbral, origen = costo_fp / (costo_fp + costo_fn), "teórico"
     tasa = sum(y) / len(y)
     brier_base = tasa * (1 - tasa)
+    avisos = []
+    if min(sum(y), len(y) - sum(y)) < MINIMO_POR_CLASE:
+        avisos.append(f"Menos de {MINIMO_POR_CLASE} casos de una clase: sin intervalos; "
+                      "no saques conclusiones firmes de estas métricas.")
     return {
+        "avisos": avisos,
         "casos": len(y),
         "prevalencia": tasa,
         "probabilidades": {
