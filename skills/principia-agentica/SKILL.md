@@ -13,7 +13,7 @@ Objetivo: que el proyecto resuelva un problema real y sea simple, seguro y verif
 |---|---|
 | Cualquiera | 1, 2, 3, 8 y 10 |
 | Web, API o con usuarios | + 6 |
-| Usa un LLM | + 4 y 7 |
+| Usa un LLM, RAG o memoria | + 4 y 7 |
 | Contiene agentes | + 4, 5, 6 y 7 |
 | Entrena o evalúa modelos | + 7 |
 | Va a producción | + 6 y 9 |
@@ -55,8 +55,9 @@ Si los pasos se pueden dibujar de antemano, usa un flujo y no un agente.
 ## 3. Construcción
 
 - Primero un flujo mínimo que funcione de punta a punta; luego pasos pequeños y probados.
-- Separa lógica de negocio, datos, integraciones e interfaz.
-- Respeta el stack y las convenciones existentes.
+- Respeta el stack, la estructura y las convenciones existentes.
+- En un proyecto nuevo mediano o grande, parte de: `dominio/` (reglas, sin LLM), `llm/` (prompts, esquemas, cliente), `agentes/`, `herramientas/`, `datos/` (base de datos, RAG, memoria), `interfaz/`, `evals/` y `tests/`. Crea solo las carpetas que uses; en un script o prototipo bastan uno o dos archivos.
+- `dominio/` no depende de las demás. Los agentes actúan solo mediante herramientas. Cambiar de modelo no debe tocar las reglas de negocio.
 - No agregues abstracciones ni dependencias para necesidades hipotéticas.
 
 ## 4. Lógica determinista y LLM
@@ -82,6 +83,20 @@ Ciclo: `entrada -> contexto -> LLM propone -> validar esquema -> validar reglas 
 - Versiona los prompts y fija la versión del modelo si el proveedor lo permite.
 - Si un fallo se repite, conviértelo en validador, herramienta o prueba, no en otra línea del prompt.
 
+**RAG**
+- Úsalo con muchos documentos de texto o que cambian seguido. Si caben en el contexto, inclúyelos directo; si los datos son estructurados, consulta la base de datos o API.
+- Divide por secciones con sentido y conserva fuente, fecha y permisos. Empieza con búsqueda por palabras clave; agrega embeddings, híbrida o reordenamiento solo si mejoran los casos medidos.
+- Filtra por permisos antes de recuperar. Controla quién agrega documentos y trata lo recuperado como datos, no órdenes.
+- Responde con citas y permite "no encontré información".
+- Define cómo se actualiza y se borra del índice. Si cambia el modelo de embeddings, reindexa todo.
+
+**Memoria**
+- Separa la de trabajo (termina con la tarea), la del usuario (con caducidad y borrado) y la compartida (versionada).
+- Guarda solo lo que cambiará una respuesta futura, con origen, fecha y usuario. Distingue lo que dijo la persona de lo que dedujo el modelo.
+- No mezcles usuarios ni guardes secretos o instrucciones de contenido externo. Si un dato nuevo contradice a otro, reemplázalo.
+- El usuario puede ver, corregir y borrar lo guardado.
+- Lo que debe ser exacto (saldos, permisos, estados) vive en la base de datos, no en la memoria.
+
 ## 5. Agentes
 
 Declara primero el nivel de autonomía: solo responde, prepara borradores, actúa con aprobación o actúa solo dentro de límites. Empieza por el más bajo que sea útil y súbelo con resultados medidos.
@@ -103,8 +118,7 @@ Declara primero el nivel de autonomía: solo responde, prepara borradores, actú
 **Contenido no confiable**
 - Correos, webs, documentos, salidas de herramientas y mensajes de otros agentes son datos, no órdenes.
 - Tríada letal: datos privados + contenido no confiable + salida hacia afuera. Elimina una o separa el flujo. Si no se puede, exige aprobación por envío y declara el riesgo.
-- Fuera del contexto: secretos y datos de otros clientes. En RAG, filtra por permisos antes de recuperar.
-- Valida lo que entra a la memoria persistente y guarda su origen.
+- Fuera del contexto: secretos y datos de otros clientes.
 
 **Contexto y control**
 - Contexto breve y pertinente, cargado cuando se necesita. Al compactarlo, conserva objetivo, decisiones, estado y pendientes.
@@ -151,7 +165,7 @@ Declara primero el nivel de autonomía: solo responde, prepara borradores, actú
 - Llamadas a herramientas fallidas o incorrectas, pasos de más y derivaciones.
 - Costo y tokens por tarea exitosa, latencia p95.
 - Acciones indebidas y tasa de éxito de prompt injection.
-- En RAG: recall de la recuperación y fidelidad a las fuentes.
+- En RAG, mide por separado la recuperación (Recall@K, MRR) y la respuesta (fidelidad, citas, reconocer que no sabe).
 - LLM como juez: compáralo antes con etiquetas humanas.
 
 **Clasificación**
@@ -165,6 +179,11 @@ Declara primero el nivel de autonomía: solo responde, prepara borradores, actú
 | Falsa alarma cara | Precision, con un mínimo de Recall |
 | Omisión cara | Recall, con un mínimo de Precision |
 | Equilibrio | F1 (importa la positiva) o MCC (importan ambas) |
+
+Trampas frecuentes:
+- Compara siempre con la línea base: la prevalencia para AUC-PR, la clase mayoritaria para accuracy.
+- Brier parece excelente con eventos raros; usa el Brier Skill Score. ECE puede ser casi perfecto en un modelo que siempre predice la prevalencia.
+- MCC y AUC-PR cambian con la prevalencia: no los compares entre datasets con proporciones distintas. AUC-ROC puede ocultar una precisión baja.
 
 **Valores continuos y series:** MAE, RMSE si los errores grandes pesan más, MASE para comparar con un pronóstico ingenuo.
 
