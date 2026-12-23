@@ -9,9 +9,12 @@ Skill y guías para crear proyectos de software e IA simples, seguros y verifica
 | Archivo | Para qué |
 |---|---|
 | [`SKILL.md`](skills/principia-agentica/SKILL.md) | La skill completa |
+| [`docs/arquitectura.md`](docs/arquitectura.md) | Carpetas, capas y dependencias |
+| [`docs/rag-y-memoria.md`](docs/rag-y-memoria.md) | Cuándo usar RAG, cómo evaluarlo y tipos de memoria |
 | [`docs/metricas.md`](docs/metricas.md) | Elegir métricas de clasificación, pronóstico y agentes |
 | [`docs/seguridad-agentes.md`](docs/seguridad-agentes.md) | Permisos, prompt injection y tríada letal |
 | [`plantillas/AGENTS.md`](plantillas/AGENTS.md) | Reglas breves para copiar en la raíz de otro repo |
+| [`herramientas/evaluar.py`](herramientas/evaluar.py) | Evaluar un clasificador binario desde un CSV |
 
 ## Instalar
 
@@ -31,6 +34,22 @@ cp -r skills/principia-agentica ~/.claude/skills/
 La skill puede activarse sola al crear o revisar un proyecto. En trabajos importantes, pídela por su nombre:
 
 > Revisa este proyecto con principia-agentica y ordena los hallazgos por gravedad.
+
+## Evaluar un clasificador
+
+Requiere Python 3.9 o superior, sin dependencias. Los CSV llevan las columnas `y` (0 o 1) y `p` (probabilidad de la clase 1):
+
+```bash
+python herramientas/evaluar.py test.csv --validacion val.csv --costo-fp 1 --costo-fn 5
+```
+
+Entrega métricas de probabilidad, orden y decisión, intervalos de confianza y línea base. Elige el umbral en validación según tus costos.
+
+Correr las pruebas:
+
+```bash
+cd herramientas && python -m unittest
+```
 
 ## Límites
 
