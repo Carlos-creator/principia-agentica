@@ -1,5 +1,7 @@
 import math
+import tempfile
 import unittest
+from pathlib import Path
 
 import evaluar as ev
 
@@ -40,6 +42,26 @@ class TestEvaluar(unittest.TestCase):
                      [[0, 1], [0.1, math.nan]], [[0, 1], [0.1]]):
             with self.assertRaises(ValueError):
                 ev.validar(y, p)
+
+    def test_fila_incompleta_da_un_mensaje_claro(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            ruta = Path(carpeta) / "datos.csv"
+            ruta.write_text("y,p\n1,0.4\n0\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "caso 2"):
+                ev.leer_csv(ruta)
+
+    def test_rechaza_costos_no_finitos(self):
+        for costo in (math.nan, math.inf, 0):
+            with self.assertRaises(ValueError):
+                ev.evaluar(Y, P, costo_fp=costo)
+
+    def test_pocos_casos_avisa_y_omite_intervalos(self):
+        informe = ev.evaluar(Y, P)
+        self.assertIsNone(informe["orden"]["auc_pr_ic95"])
+        self.assertTrue(informe["avisos"])
+        muchos = ev.evaluar(Y * 10, P * 10, repeticiones=50)
+        self.assertEqual(len(muchos["orden"]["auc_pr_ic95"]), 2)
+        self.assertFalse(muchos["avisos"])
 
 
 if __name__ == "__main__":
