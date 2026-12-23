@@ -54,7 +54,6 @@ cd herramientas && python -m unittest
 ## Límites
 
 - Guía al modelo, pero no garantiza que cumpla. Los permisos y límites reales van en el código y la infraestructura.
-- Todavía no está evaluada en proyectos reales.
 
 ## Referencias
 
@@ -64,3 +63,7 @@ Redacción propia, con ideas tomadas de:
 - [openai/skills](https://github.com/openai/skills)
 - [DenisSergeevitch/agents-best-practices](https://github.com/DenisSergeevitch/agents-best-practices)
 - [OWASP Top 10 para aplicaciones LLM](https://genai.owasp.org/llm-top-10/)
+
+## Licencia
+
+[MIT](LICENSE)
