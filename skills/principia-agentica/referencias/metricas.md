@@ -27,6 +27,12 @@ No optimices Precision o Recall por sí solas: fija un mínimo para una y maximi
 - **Accuracy** supone que ambos errores cuestan lo mismo. Compárala con predecir siempre la clase mayoritaria.
 - **Umbral:** elígelo en validación según los costos, no uses 0.5 por defecto.
 
+## Datos
+
+- Divide los datos antes de ajustar cualquier transformación. En series, divide por tiempo; con datos agrupados, por grupo.
+- Usa test solo al final e informa la incertidumbre, sobre todo con pocos datos.
+- En series, compara con un pronóstico ingenuo (MASE).
+
 ## Agentes
 
 | Nivel | Medir |
